@@ -1,0 +1,20 @@
+node_modules/
+dist/
+coverage/
+.vite/
+playwright-report/
+test-results/
+
+# Secretos - NUNCA trackear
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Sistema operativo / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/*
+!.vscode/extensions.json
