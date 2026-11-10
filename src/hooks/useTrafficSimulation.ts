@@ -175,10 +175,7 @@ async function runOnMainThread(
 
   const windowMs = 100;
   const totalWindows = Math.ceil(message.durationMs / windowMs);
-  const requestsPerWindow = Math.max(
-    1,
-    Math.round((message.requestsPerSecond * windowMs) / 1000),
-  );
+  const requestsPerWindow = Math.max(1, Math.round((message.requestsPerSecond * windowMs) / 1000));
   const url = `${message.url}?mode=${message.mode}&limit=50`;
 
   for (let w = 0; w < totalWindows; w += 1) {

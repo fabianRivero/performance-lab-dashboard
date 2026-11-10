@@ -420,7 +420,9 @@ body {
   font-weight: 550;
   font-family: inherit;
   cursor: pointer;
-  transition: background 120ms ease, border-color 120ms ease;
+  transition:
+    background 120ms ease,
+    border-color 120ms ease;
 }
 
 .button:hover:not(:disabled) {

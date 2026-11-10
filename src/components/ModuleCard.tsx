@@ -21,10 +21,8 @@ export function ModuleCard({ module, loading = false }: ModuleCardProps): React.
   const direction = isInvariant ? 'higher-is-better' : 'lower-is-better';
   const improvement = metricImprovement(module.naive.metric, module.optimized.metric, direction);
 
-  const naiveIsBad =
-    isInvariant && module.detail.naiveConsistent === false;
-  const optimizedIsBad =
-    isInvariant && module.detail.optimizedConsistent === false;
+  const naiveIsBad = isInvariant && module.detail.naiveConsistent === false;
+  const optimizedIsBad = isInvariant && module.detail.optimizedConsistent === false;
 
   return (
     <article className={`module-card${loading ? ' is-loading' : ''}`}>
@@ -86,8 +84,8 @@ export function ModuleCard({ module, loading = false }: ModuleCardProps): React.
         )}
         {module.detail.stock !== undefined && (
           <span>
-            <strong>{module.detail.attempts}</strong> intentos por <strong>{module.detail.stock}</strong>{' '}
-            unidades
+            <strong>{module.detail.attempts}</strong> intentos por{' '}
+            <strong>{module.detail.stock}</strong> unidades
           </span>
         )}
       </footer>

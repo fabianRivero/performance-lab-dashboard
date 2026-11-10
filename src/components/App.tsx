@@ -105,12 +105,7 @@ export function App(): React.JSX.Element {
             <span>Auto-refresh</span>
           </label>
 
-          <button
-            type="button"
-            className="button"
-            onClick={() => void load()}
-            disabled={loading}
-          >
+          <button type="button" className="button" onClick={() => void load()} disabled={loading}>
             {loading ? 'Actualizando...' : 'Actualizar'}
           </button>
         </div>
@@ -151,8 +146,8 @@ export function App(): React.JSX.Element {
 
       <footer className="app__footer">
         <span>
-          Cada módulo implementa el mismo caso de uso dos veces: la versión ingenua y la
-          solución idiomática. La comparativa es el argumento.
+          Cada módulo implementa el mismo caso de uso dos veces: la versión ingenua y la solución
+          idiomática. La comparativa es el argumento.
         </span>
       </footer>
     </div>

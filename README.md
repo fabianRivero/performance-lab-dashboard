@@ -22,9 +22,9 @@ idiomática. El dashboard pone las dos una al lado de la otra con el delta en el
 que es más legible que una tabla porque no obliga a memorizar el primer número para
 compararlo con el segundo.
 
-| Módulo | Ingenuo | Optimizado |
-| :--- | :--- | :--- |
-| N+1 Query Explosion | 301 queries | 2 queries |
+| Módulo                  | Ingenuo                   | Optimizado             |
+| :---------------------- | :------------------------ | :--------------------- |
+| N+1 Query Explosion     | 301 queries               | 2 queries              |
 | Carrera de concurrencia | 20 reservas de 5 unidades | 5 reservas, stock en 0 |
 
 ### 3. Simulación de tráfico concurrente
@@ -41,9 +41,9 @@ render y el hilo principal solo recibe el resultado.
 
 ## Requisitos
 
-| Herramienta | Versión |
-| :--- | :--- |
-| Node.js | 22 LTS (el `.nvmrc` lo fija) |
+| Herramienta    | Versión                        |
+| :------------- | :----------------------------- |
+| Node.js        | 22 LTS (el `.nvmrc` lo fija)   |
 | Docker Desktop | 4.98+ (para el stack de datos) |
 
 ---
@@ -74,13 +74,13 @@ desarrollo y producción.
 
 ## Scripts
 
-| Comando | Qué hace |
-| :--- | :--- |
-| `npm run dev` | Servidor de desarrollo con HMR |
-| `npm run build` | Compila TypeScript y genera `dist/` |
-| `npm run preview` | Sirve el build de producción |
-| `npm run typecheck` | `tsc --noEmit` con tipado estricto |
-| `npm run format` | Prettier |
+| Comando                | Qué hace                             |
+| :--------------------- | :----------------------------------- |
+| `npm run dev`          | Servidor de desarrollo con HMR       |
+| `npm run build`        | Compila TypeScript y genera `dist/`  |
+| `npm run preview`      | Sirve el build de producción         |
+| `npm run typecheck`    | `tsc --noEmit` con tipado estricto   |
+| `npm run format`       | Prettier                             |
 | `npm run format:check` | Verifica el formato (lo corre la CI) |
 
 ---
@@ -113,7 +113,7 @@ una política CSP, el botón no se queda sin hacer nada. La interfaz no distingu
 los dos casos porque recibe los mismos mensajes.
 
 **El estado de ejecución tiene tres valores.** `unknown`, `worker` o `main-thread`. Sin
-`unknown`, el dashboard afirmaba *"Web Worker no disponible"* antes de haber intentado
+`unknown`, el dashboard afirmaba _"Web Worker no disponible"_ antes de haber intentado
 nada — una afirmación falsa.
 
 **Rutas relativas en el cliente de la API.** En desarrollo Vite hace proxy; en producción

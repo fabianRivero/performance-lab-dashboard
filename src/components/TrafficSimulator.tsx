@@ -58,8 +58,7 @@ export function TrafficSimulator(): React.JSX.Element {
         <h2 className="panel__title">Simulación de tráfico concurrente</h2>
         <span className="panel__subtitle">
           {executionMode === 'worker' && 'Ejecutándose en un Web Worker'}
-          {executionMode === 'main-thread' &&
-            'Web Worker no disponible: usando el hilo principal'}
+          {executionMode === 'main-thread' && 'Web Worker no disponible: usando el hilo principal'}
           {executionMode === 'unknown' &&
             (useWorkers ? 'Se usará un Web Worker al simular' : 'Hilo principal (sin Web Worker)')}
         </span>
@@ -147,7 +146,9 @@ export function TrafficSimulator(): React.JSX.Element {
           <div className="progress-bar">
             <div
               className="progress-bar__fill"
-              style={{ width: `${Math.min(100, (progress.completed / Math.max(1, rps * duration)) * 100)}%` }}
+              style={{
+                width: `${Math.min(100, (progress.completed / Math.max(1, rps * duration)) * 100)}%`,
+              }}
             />
           </div>
           <span>
@@ -178,9 +179,7 @@ export function TrafficSimulator(): React.JSX.Element {
 
           {histogram.length > 0 && (
             <div className="traffic-panel__chart">
-              <h3 className="traffic-panel__chart-title">
-                Distribución de latencias
-              </h3>
+              <h3 className="traffic-panel__chart-title">Distribución de latencias</h3>
               <ResponsiveContainer width="100%" height={220}>
                 <BarChart data={histogram}>
                   <CartesianGrid strokeDasharray="3 3" stroke="#e5e7eb" />
@@ -209,13 +208,7 @@ export function TrafficSimulator(): React.JSX.Element {
   );
 }
 
-function Percentile({
-  label,
-  value,
-}: {
-  label: string;
-  value: number;
-}): React.JSX.Element {
+function Percentile({ label, value }: { label: string; value: number }): React.JSX.Element {
   return (
     <div className="percentile">
       <span className="percentile__label">{label}</span>
@@ -248,10 +241,7 @@ function buildHistogram(latencies: number[]): { bucket: string; count: number }[
   }));
 
   for (const latency of sorted) {
-    const index = Math.min(
-      bucketCount - 1,
-      Math.floor(((latency - min) / span) * bucketCount),
-    );
+    const index = Math.min(bucketCount - 1, Math.floor(((latency - min) / span) * bucketCount));
     const bucket = buckets[index];
     if (bucket) {
       bucket.count += 1;
