@@ -71,12 +71,14 @@ jobs:
     runs-on: ubuntu-latest
     needs: [lint-typecheck]
     steps:
+      # Checkout del BACKEND (performance-lab) - este es el que tiene docker-compose.stack.yml
       - uses: actions/checkout@v4
         with:
+          repository: fabianRivero/performance-lab
           path: performance-lab
+      # Checkout del DASHBOARD (este repo) - para el Dockerfile
       - uses: actions/checkout@v4
         with:
-          repository: ${{ github.repository }}
           path: performance-lab-dashboard
       - uses: actions/setup-node@v4
         with:
